@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -211,7 +211,7 @@ dialog::backdrop{background:rgba(14,12,11,.42)}
   </aside>
   <main id="main">
     <header class="topbar"><div class="titles"><h1 id="title">Admin</h1><p id="subtitle"></p></div><div class="row" id="actions"></div></header>
-    <div class="content" id="view"><div class="empty">Loadingâ€¦</div></div>
+    <div class="content" id="view"><div class="empty">Loading…</div></div>
   </main>
 </div>
 <dialog id="dlg"></dialog>
@@ -318,8 +318,8 @@ function drawOverview(a) {
     </div>
     <div class="tiles now-tiles">
       ${live(`${sv.free_gb} GB`, "Free disk space", sv.free_gb < 15 ? "Low: new uploads stop when the drive is almost full" : "Room for new videos")}
-      ${live(`${ld.cpu ?? "â€“"}%`, "Processor in use", ld.busy ? "Near full: new videos are queueing" : "Has room")}
-      ${live(`${ld.ram_free_gb ?? "â€“"} GB`, "Memory free", "")}
+      ${live(`${ld.cpu ?? "–"}%`, "Processor in use", ld.busy ? "Near full: new videos are queueing" : "Has room")}
+      ${live(`${ld.ram_free_gb ?? "–"} GB`, "Memory free", "")}
       <div class="tile now"><b style="font-size:15px;letter-spacing:0">Services</b><div class="row" style="margin-top:8px">${ok(sv.ai_key, ai)}${ok(sv.speech_model, "Transcription")}${Object.entries(sv.speech_more || {}).map(([k, y]) => ok(y, k + " speech")).join("")}${ok(sv.google, "Google sign-in")}</div></div>
     </div>
     <h3 class="sect">All time</h3>
@@ -340,7 +340,7 @@ function drawOverview(a) {
     </div>
     <div class="split">
       <div class="card"><div class="card-head"><div><h2>AI calls</h2><p class="sub">Per day, last 30 days</p></div></div>${bars(a.daily, "calls", null, v => String(Math.round(v)), "AI calls per day", ["AI calls"])}</div>
-      <div class="card"><div class="card-head"><div><h2>What the AI is used for</h2><p class="sub">All users, all time</p></div></div>${hbars(a.by_purpose, r => `${num(r[1])} call${r[1] === 1 ? "" : "s"} Â· ${kfmt(r[2])} tokens`)}</div>
+      <div class="card"><div class="card-head"><div><h2>What the AI is used for</h2><p class="sub">All users, all time</p></div></div>${hbars(a.by_purpose, r => `${num(r[1])} call${r[1] === 1 ? "" : "s"} · ${kfmt(r[2])} tokens`)}</div>
     </div>
       ${sv.ai_key ? "" : `<p class="note">No AI key is set, so no clips can be made. Add your own key in the app on the AI page (the AI card at the bottom of the sidebar), or in the .env file on the server (see .env.example).</p>`}`;
 }
@@ -358,7 +358,7 @@ const shownUser = id => (S.ul?.users || []).find(x => x.id === id);
 function drawUsers(a) {
   const seg = (k, l) => `<button class="${S.filter === k ? "on" : ""}" data-act="filter" data-k="${k}">${l}</button>`;
   const th = (k, l) => `<th class="num"><button data-act="sort" data-k="${k}" style="all:unset;cursor:pointer;color:${S.sort === k ? "var(--brand-deep)" : "inherit"}">${l}</button></th>`;
-  if (!S.ul) { if (!S.ulLoading) { S.ulLoading = true; loadUsers().finally(() => S.ulLoading = false); } return `<div class="empty"><b>Loading accountsâ€¦</b></div>`; }
+  if (!S.ul) { if (!S.ulLoading) { S.ulLoading = true; loadUsers().finally(() => S.ulLoading = false); } return `<div class="empty"><b>Loading accounts…</b></div>`; }
   const L = S.ul, rows = L.users;
   const pager = L.pages > 1 ? `<div class="pager"><button class="btn sm" data-act="upage" data-p="${L.page - 1}" ${L.page <= 1 ? "disabled" : ""}>Previous</button>
       <span class="sub">Page ${num(L.page)} of ${num(L.pages)}</span><button class="btn sm" data-act="upage" data-p="${L.page + 1}" ${L.page >= L.pages ? "disabled" : ""}>Next</button></div>` : "";
@@ -389,15 +389,15 @@ const FBK = {bug: ["Bug", "bad"], idea: ["Idea", "warn"], other: ["Message", ""]
 const fbOpen = f => f.counts.new + f.counts.seen;
 function drawFeedback() {
   const f = S.fb;
-  if (!f) return `<div class="empty"><b>Loadingâ€¦</b></div>`;
-  const seg = (k, l, n) => `<button class="${S.fbStatus === k ? "on" : ""}" data-act="fbfilter" data-k="${k}">${l}${n ? ` Â· ${num(n)}` : ""}</button>`;
+  if (!f) return `<div class="empty"><b>Loading…</b></div>`;
+  const seg = (k, l, n) => `<button class="${S.fbStatus === k ? "on" : ""}" data-act="fbfilter" data-k="${k}">${l}${n ? ` · ${num(n)}` : ""}</button>`;
   const isNew = x => x.status === "new" || S.fbFresh.has(x.id);
   const empty = {open: "Nothing is waiting. Every message has been dealt with or removed.", done: "Messages you mark as done are kept here.", "": "Messages appear here as users send them."}[S.fbStatus];
   return `<div class="toolbar"><div class="seg">${seg("open", "Open", fbOpen(f))}${seg("done", "Done", f.counts.done)}${seg("", "All")}</div>
       ${f.items.length ? `<button class="btn sm danger end" data-act="fbclear">Remove all ${num(f.items.length)}</button>` : ""}</div>
     ${f.items.length ? f.items.map(x => `<div class="card fbitem"><div class="fbtop">
         <span class="pill ${FBK[x.kind]?.[1] || ""}">${esc(FBK[x.kind]?.[0] || x.kind)}</span>
-        <b>${esc(x.name || x.email || "Deleted account")}</b><span class="sub">${esc(x.email)} Â· ${esc(when(x.t))}${x.page ? " Â· " + esc(x.page) : ""}</span>
+        <b>${esc(x.name || x.email || "Deleted account")}</b><span class="sub">${esc(x.email)} · ${esc(when(x.t))}${x.page ? " · " + esc(x.page) : ""}</span>
         ${isNew(x) ? `<span class="pill warn" style="margin-left:auto">New</span>` : x.status === "done" ? `<span class="pill ok" style="margin-left:auto">Done</span>` : ""}</div>
       <p class="fbmsg">${esc(x.message)}</p>${x.context ? `<p class="fbctx">${esc(x.context)}</p>` : ""}
       <div class="row fbacts">${x.status !== "done" ? `<button class="btn sm" data-act="fbset" data-id="${x.id}" data-s="done">${ic("check")}Done</button>` : `<button class="btn sm" data-act="fbset" data-id="${x.id}" data-s="seen">Reopen</button>`}
@@ -445,7 +445,7 @@ document.addEventListener("visibilitychange", () => { if (S.tab === "feedback" &
 /* ---------- account dialogs */
 async function userDialog(id) {
   const d = $("#dlg");
-  d.innerHTML = `<div class="dlg wide"><p class="help">Loadingâ€¦</p></div>`; d.showModal();
+  d.innerHTML = `<div class="dlg wide"><p class="help">Loading…</p></div>`; d.showModal();
   let u; try { u = await api(`/api/admin/users/${encodeURIComponent(id)}`); } catch (e) { d.close(); return toast(e.message, "bad"); }
   const row = shownUser(id) || {};
   d.innerHTML = `<div class="dlg wide"><div class="card-head" style="margin:0"><div><h2>${esc(u.name || u.email.split("@")[0])}
@@ -459,7 +459,7 @@ async function userDialog(id) {
       <div><b>${esc(day(u.created_at))}</b><span>Joined</span></div><div><b>${esc(ago(u.last_seen))}</b><span>Last active</span></div>
       <div><b>${num(u.signed_in_devices)}</b><span>Signed-in devices</span></div><div><b>${row.verified === false ? "No" : "Yes"}</b><span>Email confirmed</span></div></div>
     <p class="note">You can see how much this account uses the AI. Their videos, clips and connected accounts stay private to them.</p>
-    <h3>What they use the AI for</h3>${hbars(u.by_purpose, r => `${kfmt(r[1])} tokens Â· ${num(r[2])} call${r[2] === 1 ? "" : "s"}`)}
+    <h3>What they use the AI for</h3>${hbars(u.by_purpose, r => `${kfmt(r[1])} tokens · ${num(r[2])} call${r[2] === 1 ? "" : "s"}`)}
     <h3>Latest AI calls</h3>
     ${u.recent.length ? `<div class="scroll"><table><tr><th>When</th><th>What</th><th class="num">Tokens</th></tr>
       ${u.recent.map(r => `<tr><td class="sub">${esc(when(r.t))}</td><td>${esc(r.purpose)}</td><td class="num">${num(r.tokens)}</td></tr>`).join("")}</table></div>` : `<p class="help">No AI calls yet.</p>`}</div>`;

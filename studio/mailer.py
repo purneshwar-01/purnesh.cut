@@ -1,4 +1,4 @@
-﻿"""Sending account emails (verify your address, reset your password) over SMTP.
+"""Sending account emails (verify your address, reset your password) over SMTP.
 
 Works with any provider that offers SMTP: Resend, Postmark, Brevo, Amazon SES, Google Workspace and so on. Set
 PURNESH_CUT_SMTP_HOST, PURNESH_CUT_SMTP_PORT (587), PURNESH_CUT_SMTP_USER, PURNESH_CUT_SMTP_PASSWORD_FILE (a file holding the
@@ -54,8 +54,8 @@ def _html(title: str, intro: str, button: str, link: str, outro: str, logo_src: 
       </table></td></tr>
     <tr><td align="center" style="padding:24px 10px 0;font-family:{font};font-size:12px;line-height:1.7;color:#9C8A7E">
       You're getting this because of your Purnesh.Cut account. We only email you about your account.<br>
-      <a href="{e(site)}" style="color:#7A6A60;text-decoration:underline">Purnesh.Cut</a> &nbsp;Â·&nbsp;
-      <a href="{e(site)}/privacy" style="color:#7A6A60;text-decoration:underline">Privacy</a> &nbsp;Â·&nbsp;
+      <a href="{e(site)}" style="color:#7A6A60;text-decoration:underline">Purnesh.Cut</a> &nbsp;·&nbsp;
+      <a href="{e(site)}/privacy" style="color:#7A6A60;text-decoration:underline">Privacy</a> &nbsp;·&nbsp;
       <a href="{e(site)}/terms" style="color:#7A6A60;text-decoration:underline">Terms</a></td></tr>
   </table></td></tr></table></body></html>"""
 

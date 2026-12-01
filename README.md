@@ -1,4 +1,4 @@
-﻿# Purnesh.Cut
+# Purnesh.Cut
 
 Turn long videos and live streams into captioned vertical clips, ready to post. Free and open source: run it on
 your own computer or server, with your own AI key.
@@ -106,7 +106,7 @@ PURNESH_CUT_AI_KEY=your-key-here
 ### Videos in Arabic
 
 Purnesh.Cut hears English by default. To clip videos in Arabic, add the Arabic speech model once in
-**Settings â†’ Speech models** (about 107 MB), or choose **Arabic** under Options when adding a video and Purnesh.Cut
+**Settings → Speech models** (about 107 MB), or choose **Arabic** under Options when adding a video and Purnesh.Cut
 offers to download it. Set a creator's language on their Setup page so their live recordings use it too.
 It understands Modern Standard Arabic and everyday dialects, and the AI turns English words said in between
 back into English. Captions on the clips are in English.

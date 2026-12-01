@@ -1,4 +1,4 @@
-﻿"""Live sessions: record a stream into a rolling buffer, transcribe as it goes, let the AI pick clips."""
+"""Live sessions: record a stream into a rolling buffer, transcribe as it goes, let the AI pick clips."""
 import collections
 import json
 import re
@@ -1280,7 +1280,7 @@ def start_session(creator: dict, url=None) -> dict:
         raise ValueError(tools.HELP)
     if lang != fetch_model.DEFAULT and not transcribe.REMOTE and not fetch_model.ready(lang):
         raise ValueError(f"This creator speaks {fetch_model.label(lang)}, and its speech model isn't on this computer "
-                         "yet. Add it in Settings â†’ Speech models (an admin can do this), then start recording again.")
+                         "yet. Add it in Settings → Speech models (an admin can do this), then start recording again.")
     job = jobs.create({"type": "live", "url": url, "name": f"{creator['name']} live"}, {}, enqueue=False,
                       creator=creator["id"], kind="live")
     job.update(status="live", stage="Connecting to the stream", lang=lang)

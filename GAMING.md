@@ -1,7 +1,7 @@
-﻿# Gaming mode
+# Gaming mode
 
 Purnesh.Cut was built for talk: it reads a transcript and picks moments from it. A
-gaming stream is mostly not talk â€” it is a game, a facecam, and a streamer
+gaming stream is mostly not talk — it is a game, a facecam, and a streamer
 reacting. Three changes make it work on those streams.
 
 ## 1. It knows which game it is
@@ -39,7 +39,7 @@ Where it is read from, in order:
 | Where | What it looks at |
 |---|---|
 | the creator's Setup | the `game` field, if it is set |
-| a live stream | the stream's own title â€” on launch night it says the game |
+| a live stream | the stream's own title — on launch night it says the game |
 | a video | the video's title and the file's name |
 
 The creator's own setting wins, so a GTA VI streamer can be pinned to GTA VI
@@ -60,14 +60,14 @@ use people instead of messages:
 - the reaction judge (`judge_signals`): it is shown how many *people* were
   talking in each slice, so a bot storm does not look like a crowd.
 
-If the names cannot be read, the old behaviour is kept â€” messages are counted
+If the names cannot be read, the old behaviour is kept — messages are counted
 as messages.
 
 ## 3. The facecam is found, and the game fills the screen
 
 A gaming stream is a 16:9 game with a small webcam picture in one corner. Purnesh.Cut's
 "blur" layout puts the whole 16:9 frame into a band with blurred fill above and
-below â€” fine for a talking head, poor for a game, where the play is a thin strip
+below — fine for a talking head, poor for a game, where the play is a thin strip
 of the picture.
 
 The new **gameplay** layout fills the 1080x1920 frame with the game (centre
@@ -151,7 +151,7 @@ One setting is not in that list because it is an environment variable:
 **`PURNESH_CUT_LIVE_AI_TIMEOUT`** (45 seconds by default) is how long one AI answer
 may take on a live stream. It is short on purpose. The AI is asked on its own
 thread, so while a model is thinking the speech is still being written and
-"clip that" still works â€” a slow answer costs one check, not the stream.
+"clip that" still works — a slow answer costs one check, not the stream.
 
 ## The tests
 

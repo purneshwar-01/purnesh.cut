@@ -1,4 +1,4 @@
-﻿"""Each user's connected social accounts and personal settings (alerts, posting pause).
+"""Each user's connected social accounts and personal settings (alerts, posting pause).
 
 Stored under users/<user>/accounts. People connect YouTube, Instagram and TikTok with one click: they sign in on the
 platform's own page and come back. For that, whoever runs the server registers one app with each platform once
@@ -133,11 +133,11 @@ def apps_public() -> dict:
     for platform, name in APP_FOR.items():
         cid, secret = app_keys(name)
         out[platform] = {"ready": bool(cid and secret), "id_label": APPS[name][0], "secret_label": APPS[name][1],
-                         "id_hint": cid[:6] + "â€¦" if len(cid) > 10 else cid, "redirect": redirect_for(platform),
+                         "id_hint": cid[:6] + "…" if len(cid) > 10 else cid, "redirect": redirect_for(platform),
                          "https": config.PUBLIC_URL.startswith("https://"),
                          "from_dashboard": bool((_apps_saved().get(name) or {}).get("id")), "open": app_open(platform)}
     out["instagram"].update(config_label="Login configuration ID (Facebook login, newer Meta apps)", facebook=bool(ig_config()),
-                            config_hint=ig_config()[:6] + "â€¦" if len(ig_config()) > 10 else ig_config())
+                            config_hint=ig_config()[:6] + "…" if len(ig_config()) > 10 else ig_config())
     return out
 
 

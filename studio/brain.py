@@ -97,7 +97,7 @@ Never put links, @handles, phone numbers, or "visit / buy / subscribe" calls in 
 """
 
 
-ARABIC_SCRIPT = re.compile(r"[Ø€-Û¿]")
+ARABIC_SCRIPT = re.compile(r"[؀-ۿ]")
 ARABIC_NOTE = ("- The transcript is in Arabic letters. Speakers often mix in English words, which the speech model "
                "writes in Arabic letters (\"Ø³Ø¨Ø³ÙƒØ±Ø§ÙŠØ¨\" is \"subscribe\", \"Ø£ÙˆÙƒÙŠ\" is \"okay\"): read them as the English "
                "words they are.\n")

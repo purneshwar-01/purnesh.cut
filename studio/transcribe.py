@@ -1,4 +1,4 @@
-﻿"""Speech to text with word timestamps, through sherpa-onnx: Parakeet 0.6b for English, and one model per other
+"""Speech to text with word timestamps, through sherpa-onnx: Parakeet 0.6b for English, and one model per other
 spoken language (see MODELS in fetch_model.py). Each language has its own copies of its model; one that has not
 been used for a while is put away to free the memory (English stays).
 
@@ -247,7 +247,7 @@ BATCH = int(os.environ.get("PURNESH_CUT_ASR_BATCH", "1"))   # pieces decoded tog
 # each piece already uses every core, so one at a time (which also keeps the words exactly as before).
 
 
-ARABIC_MARKS = re.compile(r"[Ù‹-Ù’Ù°Ù€]")    # vowel marks and the stretching line (tatweel)
+ARABIC_MARKS = re.compile(r"[ً-ْٰـ]")    # vowel marks and the stretching line (tatweel)
 
 
 def _words(tokens, timestamps, a: int, b: int) -> list:

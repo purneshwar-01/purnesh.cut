@@ -1,4 +1,4 @@
-﻿"""Turns a time range into a vertical clip: 9:16 layout, bouncy word captions, hook title, cover."""
+"""Turns a time range into a vertical clip: 9:16 layout, bouncy word captions, hook title, cover."""
 import re
 import shutil
 import subprocess
@@ -73,7 +73,7 @@ class _Font:
         return ((self.asc - self.desc) / 2 - self.cap / 2) * size / (self.asc + self.desc)
 
 
-# The heading may end with an emoji ("bro gave up on his own race ðŸ˜­"). The caption renderer cannot draw colour emoji,
+# The heading may end with an emoji ("bro gave up on his own race 😭"). The caption renderer cannot draw colour emoji,
 # so each one is drawn as a small picture from the system's emoji font and laid over the video where the text ends.
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF]")
 _EMOJI_EXTRA = re.compile("[\uFE0F\u200D\U0001F3FB-\U0001F3FF]")
@@ -83,7 +83,7 @@ EMOJI_FONTS = ("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", r"C:\Windows
 def emoji_font():
     """Something to draw emoji with: an emoji font on this machine, or the emoji folder."""
     font = next((f for f in EMOJI_FONTS if Path(f).is_file()), None)
-    return font or (str(config.EMOJI_DIR) if _emoji_file("ðŸ˜­") else None)
+    return font or (str(config.EMOJI_DIR) if _emoji_file("😭") else None)
 
 
 def _emoji_file(ch: str):

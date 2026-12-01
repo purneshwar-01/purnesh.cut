@@ -1,4 +1,4 @@
-﻿"""A campaign's logo, small text and hashtags go on the clips made for it, and big titles are short sentences
+"""A campaign's logo, small text and hashtags go on the clips made for it, and big titles are short sentences
 with an emoji only when it adds something. Checked without the AI: the title cleaner, the layout, the logo upload, and one real render."""
 import io, re, os, subprocess, sys, tempfile
 os.environ["PURNESH_CUT_DATA"] = tempfile.mkdtemp(prefix="pc-campaign-")
@@ -19,24 +19,24 @@ def check(n, got, want=True):
 
 
 # ---- big titles: a short sentence, not shouted, at most one emoji from the list, at the end
-check("a sentence keeps its emoji and starts with a capital", brain.hook_text("bro gave up on his own race ðŸ˜­"), "Bro gave up on his own race ðŸ˜­")
-check("a shouted title is calmed down", brain.hook_text("HE REALLY THOUGHT THAT WOULD WORK ðŸ’€"), "He really thought that would work ðŸ’€")
-check("an emoji that can't be drawn is dropped", brain.hook_text("this is insane ðŸ¦„ no way"), "This is insane no way")
-check("only one emoji, moved to the end", brain.hook_text("Speed loses it ðŸ˜¤ðŸ˜¤ at chat."), "Speed loses it at chat ðŸ˜¤")
-check("links never get onto the video", "x.com" in brain.hook_text("visit www.x.com now ðŸ”¥"), False)
+check("a sentence keeps its emoji and starts with a capital", brain.hook_text("bro gave up on his own race 😭"), "Bro gave up on his own race 😭")
+check("a shouted title is calmed down", brain.hook_text("HE REALLY THOUGHT THAT WOULD WORK 💀"), "He really thought that would work 💀")
+check("an emoji that can't be drawn is dropped", brain.hook_text("this is insane 🦄 no way"), "This is insane no way")
+check("only one emoji, moved to the end", brain.hook_text("Speed loses it 😤😤 at chat."), "Speed loses it at chat 😤")
+check("links never get onto the video", "x.com" in brain.hook_text("visit www.x.com now 🔥"), False)
 check("the AI is asked for a sentence; an emoji only when it adds something", "complete sentence" in brain.RULES and "An emoji is optional" in brain.RULES
       and "Never add one just to have one" in brain.RULES and "ALL CAPS, shown" not in brain.RULES)
 check("a heading without an emoji stays without one", brain.hook_text("most traders quit right before this happens"), "Most traders quit right before this happens")
 
 # ---- where the emoji goes: after the last word, inside the box
 info = {"emoji": []}
-ev = render._hook_events("bro gave up on his own race ðŸ˜­", 10, 466, info)
-check("the title text has no emoji character left in it (it is drawn as a picture)", any("ðŸ˜­" in e for e in ev), False)
+ev = render._hook_events("bro gave up on his own race 😭", 10, 466, info)
+check("the title text has no emoji character left in it (it is drawn as a picture)", any("😭" in e for e in ev), False)
 if render.emoji_font():
     e = (info["emoji"] or [{}])[0]
-    check("the emoji is placed to the right of the words, on the title's line", (e.get("ch"), 540 < e.get("x", 0) < 1000, abs(e.get("y", 0) + e.get("size", 0) / 2 - 466) < 6), ("ðŸ˜­", True, True))
+    check("the emoji is placed to the right of the words, on the title's line", (e.get("ch"), 540 < e.get("x", 0) < 1000, abs(e.get("y", 0) + e.get("size", 0) / 2 - 466) < 6), ("😭", True, True))
 long = {"emoji": []}
-ev = render._hook_events("he really thought nobody would notice that at all and kept going anyway ðŸ’€", 10, 466, long)
+ev = render._hook_events("he really thought nobody would notice that at all and kept going anyway 💀", 10, 466, long)
 check("a long sentence takes a second line, never a third: the text is made smaller instead", len(ev) - 1, 2)
 check("...and fits the frame", all(int(re.search(r"\\fs(\d+)", x).group(1)) < render.HOOK["size"] for x in ev[1:]))
 check("an old shouted title still draws", len(render._hook_events("WAIT FOR IT", 10, 466)), 2)
@@ -89,7 +89,7 @@ src = out / "src.mp4"
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=640x360:rate=30", "-f", "lavfi", "-i", "sine=frequency=330:sample_rate=44100",
                 "-t", "3", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", str(src)], check=True)
 words = [{"w": w, "s": 0.2 + i * 0.4, "e": 0.5 + i * 0.4} for i, w in enumerate("he gave up on it".split())]
-got = render.render_clip(src, out, "c1", {"start": 0.0, "end": 2.5, "hook": "bro gave up on his own race ðŸ˜­", "style": "bounce", "layout": "blur"},
+got = render.render_clip(src, out, "c1", {"start": 0.0, "end": 2.5, "hook": "bro gave up on his own race 😭", "style": "bounce", "layout": "blur"},
                          words, 640, 360, extras=extras)
 check("the clip renders with the logo, the line and the emoji", (out / got["file"]).stat().st_size > 20000)
 check("no helper pictures are left behind", list(out.glob("*.e*.png")), [])

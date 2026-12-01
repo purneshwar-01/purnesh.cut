@@ -1,4 +1,4 @@
-﻿"""The speech-to-text models, one per spoken language, each downloaded once.
+"""The speech-to-text models, one per spoken language, each downloaded once.
 
 English comes first and by itself, the first time it is needed (about 480 MB). The others are only downloaded when
 someone asks for them, from Settings -> Speech models or when adding a video in that language. To add a language,
@@ -76,7 +76,7 @@ def ensure(lang: str = DEFAULT, start: bool = True) -> None:
         if ready(lang):
             return
         raise RuntimeError(f"{label(lang)} needs its speech model, which isn't on this computer yet. "
-                           "Add it in Settings â†’ Speech models (an admin can do this), then try again.")
+                           "Add it in Settings → Speech models (an admin can do this), then try again.")
     with _locks[lang]:
         if not ready(lang):
             _fetch(lang)
